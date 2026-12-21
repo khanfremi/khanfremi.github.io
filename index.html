@@ -79,7 +79,7 @@ footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--soft);border-top:1px s
 
   <section aria-labelledby="lab">
     <h2 id="lab">My lab network</h2>
-    <p class="lead">Solid lines are built and tested. Dashed lines are the next project.</p>
+    <p class="lead">Solid lines are built and tested. Dashed lines are planned.</p>
     <div class="map">
       <figure class="site">
         <figcaption>Office building <span>Done</span></figcaption>
@@ -95,7 +95,7 @@ footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--soft);border-top:1px s
       </figure>
       <div class="tunnel">IPsec tunnel with BGP</div>
       <figure class="site next">
-        <figcaption>Azure <span>Next</span></figcaption>
+        <figcaption>Azure <span>Planned</span></figcaption>
         <svg viewBox="0 0 320 230" role="img" aria-label="Planned Azure hub network connected to a production spoke and a development spoke">
           <g class="plan">
             <path class="wire" d="M160 96L84 168M160 96L236 168"/>
@@ -116,8 +116,23 @@ footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--soft);border-top:1px s
       <p>Four floors in separate VLANs on Cisco switches, with two uplinks per floor, DHCP and port security. When the main uplink of one floor was cut, no pings were lost. An unknown device was blocked at the port. <a href="https://medium.com/@khanfremi/i-cut-the-main-uplink-of-an-office-floor-no-pings-were-lost-11737fcdc027">Read the article</a></p>
     </article>
     <article class="project">
-      <h3>Azure hybrid network</h3>
+      <h3><a href="https://github.com/khanfremi/office-lan-lab/tree/main/labs/WUP-L04-OSPF-Triangle">OSPF between head office and branch</a></h3>
+      <span class="status done">Done</span>
+      <p>Three Cisco routers in a triangle running multi-area OSPF. When one link was shut down, traffic moved to the other path by itself. Pings failed after two PCs were replaced, and the cause was old ARP entries on the routers.</p>
+    </article>
+    <article class="project">
+      <h3>Server hardening with Ansible</h3>
+      <span class="status">In progress</span>
+      <p>One playbook secures new Ubuntu servers: updates, SSH keys only, a firewall that allows only SSH, and fail2ban. Running it a second time changes nothing, which shows every server is in the same state.</p>
+    </article>
+    <article class="project">
+      <h3>Active Directory domain</h3>
       <span class="status">Next</span>
+      <p>A Windows Server 2025 domain with DNS, DHCP and Group Policy, Windows 11 clients, and a second domain controller for redundancy.</p>
+    </article>
+    <article class="project">
+      <h3>Azure hybrid network</h3>
+      <span class="status">Planned</span>
       <p>An on-premises site behind a FortiGate, connected to an Azure hub and two spokes over IPsec with BGP.</p>
     </article>
   </section>
@@ -129,7 +144,7 @@ footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--soft);border-top:1px s
       <dt>Security</dt><dd>FortiGate, FortiSIEM, FortiSOAR</dd>
       <dt>Cloud and identity</dt><dd>Entra ID, Conditional Access, Intune</dd>
       <dt>Monitoring</dt><dd>Zabbix, Grafana</dd>
-      <dt>Building now in my lab</dt><dd>Azure hybrid networking, Terraform, Python, Ansible, Linux</dd>
+      <dt>Building now in my lab</dt><dd>Ansible, Linux servers, OSPF routing, Active Directory; later FortiGate automation and Azure</dd>
     </dl>
   </section>
 </main>
